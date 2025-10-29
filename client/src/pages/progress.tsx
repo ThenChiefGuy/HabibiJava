@@ -11,8 +11,30 @@ import {
   ChevronLeft,
   Award,
   TrendingUp,
-  CheckCircle2
+  CheckCircle2,
+  BookOpen,
+  Hammer,
+  GraduationCap,
+  Star,
+  Boxes,
+  type LucideIcon
 } from "lucide-react";
+
+// Icon mapping helper
+const iconMap: Record<string, LucideIcon> = {
+  Target,
+  BookOpen,
+  Flame,
+  Hammer,
+  GraduationCap,
+  Star,
+  Boxes,
+};
+
+function DynamicIcon({ name, className }: { name: string; className?: string }) {
+  const Icon = iconMap[name] || Award;
+  return <Icon className={className} />;
+}
 import { useQuery } from "@tanstack/react-query";
 import type { UserProgress, Achievement } from "@shared/schema";
 
@@ -178,15 +200,19 @@ export default function ProgressPage() {
                   return (
                     <div
                       key={achievement.id}
-                      className={`text-center space-y-2 p-4 rounded-lg border ${
+                      className={`text-center space-y-3 p-6 rounded-xl border transition-all ${
                         isUnlocked 
-                          ? "border-primary/20 bg-primary/5" 
-                          : "border-border opacity-50 grayscale"
+                          ? "border-primary/30 bg-gradient-to-br from-primary/10 to-primary/5 hover-elevate" 
+                          : "border-border opacity-60 grayscale"
                       }`}
                       data-testid={`achievement-${achievement.id}`}
                     >
-                      <div className="text-4xl mx-auto">{achievement.icon}</div>
-                      <h3 className="font-semibold">{achievement.title}</h3>
+                      <div className={`w-16 h-16 rounded-full mx-auto flex items-center justify-center ${
+                        isUnlocked ? "bg-primary/20" : "bg-muted"
+                      }`}>
+                        <DynamicIcon name={achievement.icon} className={`w-8 h-8 ${isUnlocked ? "text-primary" : "text-muted-foreground"}`} />
+                      </div>
+                      <h3 className="font-semibold text-base">{achievement.title}</h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">
                         {achievement.description}
                       </p>

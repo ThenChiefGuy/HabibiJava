@@ -13,8 +13,25 @@ import {
   Trophy,
   Home,
   Flame,
-  Target
+  Target,
+  Boxes,
+  Rocket,
+  type LucideIcon
 } from "lucide-react";
+
+// Icon mapping helper
+const iconMap: Record<string, LucideIcon> = {
+  BookOpen,
+  Boxes,
+  Rocket,
+  Target,
+  Flame,
+};
+
+function DynamicIcon({ name, className }: { name: string; className?: string }) {
+  const Icon = iconMap[name] || BookOpen;
+  return <Icon className={className} />;
+}
 import { useQuery } from "@tanstack/react-query";
 import type { Chapter, Lesson, UserProgress } from "@shared/schema";
 
@@ -124,12 +141,14 @@ export default function Learn() {
             <div key={chapter.id}>
               <div className="mb-6">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="text-3xl">{chapter.icon}</div>
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <DynamicIcon name={chapter.icon} className="w-6 h-6 text-primary" />
+                  </div>
                   <h2 className="text-3xl font-bold" data-testid={`text-chapter-${chapterIdx}`}>
                     {chapter.title}
                   </h2>
                 </div>
-                <p className="text-muted-foreground ml-12">{chapter.description}</p>
+                <p className="text-muted-foreground ml-[60px]">{chapter.description}</p>
               </div>
 
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

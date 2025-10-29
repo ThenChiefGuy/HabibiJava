@@ -276,42 +276,42 @@ export class MemStorage implements IStorage {
         id: "first-lesson",
         title: "First Steps",
         description: "Complete your first lesson",
-        icon: "🎯",
+        icon: "Target",
         condition: { type: "lessons", value: 1 }
       },
       {
         id: "five-lessons",
         title: "Making Progress",
         description: "Complete 5 lessons",
-        icon: "📚",
+        icon: "BookOpen",
         condition: { type: "lessons", value: 5 }
       },
       {
         id: "streak-7",
         title: "Week Warrior",
         description: "Maintain a 7-day streak",
-        icon: "🔥",
+        icon: "Flame",
         condition: { type: "streak", value: 7 }
       },
       {
         id: "first-project",
         title: "Builder",
         description: "Complete your first project",
-        icon: "🏗️",
+        icon: "Hammer",
         condition: { type: "project", value: 1 }
       },
       {
         id: "quiz-master",
         title: "Quiz Master",
         description: "Pass 10 quizzes",
-        icon: "🎓",
+        icon: "GraduationCap",
         condition: { type: "quiz", value: 10 }
       },
       {
         id: "xp-500",
         title: "Rising Star",
         description: "Earn 500 XP",
-        icon: "⭐",
+        icon: "Star",
         condition: { type: "xp", value: 500 }
       }
     ];
@@ -326,7 +326,7 @@ export class MemStorage implements IStorage {
         id: "basics",
         title: "Java Basics",
         description: "Start your journey with fundamental Java concepts",
-        icon: "📖",
+        icon: "BookOpen",
         order: 1,
         lessons: ["basics-1", "basics-2", "basics-3"]
       },
@@ -334,7 +334,7 @@ export class MemStorage implements IStorage {
         id: "oop",
         title: "Object-Oriented Programming",
         description: "Master classes, objects, and OOP principles",
-        icon: "🎯",
+        icon: "Boxes",
         order: 2,
         lessons: ["oop-1", "oop-2", "oop-3"]
       },
@@ -342,7 +342,7 @@ export class MemStorage implements IStorage {
         id: "advanced",
         title: "Advanced Concepts",
         description: "Explore collections, exceptions, and file handling",
-        icon: "🚀",
+        icon: "Rocket",
         order: 3,
         lessons: ["adv-1", "adv-2"]
       }
